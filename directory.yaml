@@ -1,16 +1,17 @@
 desc: |
   Collection of various Work-in-progress for Post-Quantum Post-EllipticCurve Post-AI bitcoin.
   The selection is incomplete, and subjective by the author, but aims to be neutral. This is not a place for discussions or expressing opinions.
-  Author: @optout21 .
+  Author: @optout21.
+  Additions, contributions are welcome to https://github.com/optout21/pq-bitcoin-directory/ .
 categories:
   - category:
     - name: Overall Proposals
     - desc: There have been many different proposals over the years. This list is in no way complete.
     - items:
       - item:
-        - name: Joint proposal, published on Delving, by Darosior (Dec 7, 2026)
+        - name: Joint proposal, published by Darosior, on Delving, Dec 7, 2026
         - desc: |
-            It includes a P2MR-based construct with a combination of SHRINCS, P-521 and secp256k1 options, with mandatory PQ leave, and potential EC tripwire.
+            It includes a P2MR-based construct with a combination of SHRINCS, P-521 and secp256k1 options, with mandatory PQ leaf, and potential EC tripwire.
         - link: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338
   - category:
     - name: Cryptographic Primitives
@@ -63,6 +64,13 @@ categories:
     - desc: P2MR does not need a new address type (see there). No other new address type proposal is included here.
     - items:
   - category:
+    - name: Prototype implementations
+    - items:
+      - item:
+        - name: nadonet (Sjors)
+        - desc: Nadonet is a custom signet for trying out proposed consensus changes, by Sjors. It includes P2TRv2 with SHRINCS signatures, tripwire, BIP-54. Try it in your browser: nadonet.sprovoost.nl has a wallet, and also a faucet that sends nadonet coins for a Lightning zap.
+        - link: https://git.sprovoost.nl/bitcoin/prs/nevent1qqsvvzvak5ca60dj6kvnzpc8glc9jk2nws5f806h0qdu49lcm3zr4wspcnewx
+  - category:
     - name: Soft Forks
     - desc: Currently there is no known or active concrete soft fork proposal.
     - items:
@@ -70,9 +78,9 @@ categories:
     - name: Recovery Methods
     - items:
   - category:
-    - name: Other relevant
+    - name: Other relevant topics
     - items:
       - item:
-        - name: CISA
+        - name: CISA (Cross-Input Signature Aggregation)
       - item:
         - name: Universal Opt-in replay protection
