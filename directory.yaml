@@ -10,10 +10,15 @@ categories:
     - desc: There have been many different proposals over the years. This list is in no way complete.
     - items:
       - item:
-        - name: Joint proposal, published by Darosior, on Delving, Dec 7, 2026
+        - name: "'SHRINCS + P-521 + secp256k1 + tripwire', by joint group (published by Darosior, Delving, Dec 7, 2026)"
         - desc: |
             It includes a P2MR-based construct with a combination of SHRINCS, P-521 and secp256k1 options, with mandatory PQ leaf, and potential EC tripwire.
         - link: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338
+      - item:
+        - name: "'Hashcover', minimal SHRINCS + secp256k1, by James O'Beirne et al. (Delving, Dec 11, 2026)"
+        - desc: |
+            A minimal subset of the joint proposal: only P2MR and opt-in SHRINCS signature verification, keeping secp256k1 available. No P-521 and no tripwire.
+        - link: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559
   - category:
     - name: Cryptographic Primitives
     - desc: A cryptographic primitive provides public key cryptography. Today secp256k1 elliptic curve cryptography is used.
