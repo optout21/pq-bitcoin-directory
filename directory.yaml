@@ -19,6 +19,14 @@ categories:
         - desc: |
             A minimal subset of the joint proposal: only P2MR and opt-in SHRINCS signature verification, keeping secp256k1 available. No P-521 and no tripwire.
         - link: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559
+      - item:
+        - name: "PQSB (Practical Quantum Safe Bitcoin), by Espresso Systems (Delving, Dec 5, 2026)"
+        - desc: |
+            A no-soft-fork post-quantum spend construction usable on Bitcoin mainnet today, using standard SegWit v0 P2WSH (or nonstandard legacy) scripts. It combines hash-committed one-time ECDSA signatures with off-chain grinding ("introspection signatures" and a "distance puzzle"), building on earlier QSB and PQB ideas.
+            SegWit P2WSH spends (~1,060-1,115 vB, ~80-bit classical forgery bound) relay through standard nodes and have been mined on mainnet. Locks are strictly one-time (no address reuse or RBF without weakening security), and signing takes seconds on a GPU or Apple Silicon Mac (minutes on slower CPUs).
+            Paper: https://github.com/EspressoSystems/PQSB/blob/main/Paper/introspection-pqsb.pdf
+        - link: https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228
+        - link: https://github.com/EspressoSystems/PQSB
   - category:
     - name: Most relevant Cryptographic Primitives
     - desc: A cryptographic primitive provides public key cryptography. Today secp256k1 elliptic curve cryptography is used.
@@ -93,12 +101,41 @@ categories:
           - number: ???
           - link: https://github.com/bitcoin/bips/pull/2409
   - category:
+    - name: Multisig
+    - desc: |
+        Hash-based post-quantum schemes (such as SHRINCS and SLH-DSA) lack elliptic-curve key/signature aggregation (MuSig2, FROST) and BIP 32 unhardened public derivation (xpubs). Script-level k-of-n multisig therefore involves trade-offs in witness size and non-interactive fresh address generation.
+    - items:
+      - item:
+        - name: Script-based k-of-n SHRINCS multisig
+        - desc: |
+            In a P2MR / Tapscript-style leaf, multiple 48-byte SHRINCS public keys can be combined with standard threshold opcodes (OP_CHECKSIG / OP_CHECKSIGADD). Each cosigner retains both a compact stateful path (starting at 548 bytes) and a stateless recovery fallback (5,777 bytes) under a single public key; witness size scales linearly with k.
+            Because SHRINCS has no xpub derivation, non-interactive fresh addresses require either pre-generating and exchanging batches of public keys at setup, or reusing fixed SHRINCS public keys across salted/tweaked outputs (which links spends on-chain once revealed).
+        - link: https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md
+      - item:
+        - name: "Hybrid 'k-of-n ECC + 1-of-n PQ' HD multisig, by SomberNight (Delving, Dec 2026)"
+        - desc: |
+            Combines a k-of-n classical ECC quorum (preserving BIP 32 xpub derivation and physical/geographical multisig protection) with a single shared post-quantum root seed (e.g. SHRINCS) stored in the descriptor, requiring both k ECC signatures and 1 PQ signature to spend. Any cosigner can derive fresh addresses non-interactively; if ECC breaks, security degrades to 1-of-n among cosigners rather than external theft.
+            Incompatible with strict separate ECC-only vs. PQC-only leaf versions unless mixed ECC and PQC checks are allowed in a single leaf. Follow-up on the joint upgrade draft: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/81
+        - link: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/15
+      - item:
+        - name: "PQSB hybrid multisig ('1 PQSB + k-of-n classical', no soft fork)"
+        - desc: |
+            Under current consensus rules, P2WSH's 201-opcode limit (which counts all script branches) prevents fitting two PQSB locks in one script, and Tapscript cannot run PQSB because it depends on variable ECDSA DER signature sizes.
+            Replacing PQSB's trailing OP_CHECKSIG with OP_CHECKMULTISIG (dropping a few pool commitments to stay within 201 opcodes, at a modest grinding increase) allows a custom '1 PQSB + k-of-n classical' quorum today, with fresh addresses via either a shared PQSB seed or pre-generated public commitment pools. PQSB locks remain strictly one-time, and no wallet implements this yet.
+        - link: https://github.com/EspressoSystems/PQSB
+  - category:
     - name: Prototype implementations
     - items:
       - item:
         - name: nadonet (Sjors)
         - desc: Nadonet is a custom signet for trying out proposed consensus changes, by Sjors. It includes P2TRv2 with SHRINCS signatures, tripwire, BIP-54. Try it in your browser: nadonet.sprovoost.nl has a wallet, and also a faucet that sends nadonet coins for a Lightning zap.
         - link: https://git.sprovoost.nl/bitcoin/prs/nevent1qqsvvzvak5ca60dj6kvnzpc8glc9jk2nws5f806h0qdu49lcm3zr4wspcnewx
+      - item:
+        - name: PQSB reference implementation and mainnet explorer (Espresso Systems)
+        - desc: |
+            Open-source (MIT) Python/C/CUDA/Metal reference implementation for PQSB-segwit (p2wsh-pins and p2wsh-tags) and PQSB-legacy, plus a live mainnet explorer tracking confirmed PQSB transactions.
+        - link: https://github.com/EspressoSystems/PQSB
+        - link: https://quantum.espressosys.com/
   - category:
     - name: Soft Forks
     - desc: Currently there is no known planned or active concrete soft fork proposal.
