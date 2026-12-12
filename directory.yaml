@@ -83,6 +83,16 @@ categories:
     - desc: P2MR does not need a new address type (see there). No other new address type proposal is included here.
     - items:
   - category:
+    - name: Key generation, HD wallet
+    - items:
+      - item:
+        - name: "BIP PQDESC: Post Quantum Key Derivation, Descriptors and PSBT Fields, by Paul O'Neil (draft, Dec 2026)"
+        - desc: |
+            A wallet-level proposal (no consensus change) for ML-DSA and SLH-DSA keys: how they are derived from a seed, written in output descriptors, and carried in PSBTs. Derivation is hardened-only, as these schemes have no equivalent of BIP 32 public derivation (xpub). It does not cover SHRINCS.
+        - bip:
+          - number: ???
+          - link: https://github.com/bitcoin/bips/pull/2409
+  - category:
     - name: Prototype implementations
     - items:
       - item:
