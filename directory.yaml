@@ -1,8 +1,9 @@
 desc: |
   Collection of various Work-in-progress for Post-Quantum Post-EllipticCurve Post-AI bitcoin.
   The selection is incomplete, and subjective by the author, but aims to be neutral. This is not a place for discussions or expressing opinions.
-  Author: @optout21.
   Additions, contributions are welcome to https://github.com/optout21/pq-bitcoin-directory/ .
+  Available at: https://pqbitcoin.fans/ and  https://optout21.github.io/pq-bitcoin-fans/
+  Author: @optout21.
 categories:
   - category:
     - name: Overall Proposals
@@ -21,6 +22,7 @@ categories:
         - name: SHRINCS
         - desc: |
             SHRINCS (Shrunken SPHINCS) is a hash-based post-quantum signature scheme.
+            It is optimized for bitcoin, combining stateless and stateful versions. Stateless is simpler, but has higher signature sizes (5777 bytes).
         - link: https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md
         - bip:
           - number: ???
@@ -32,6 +34,12 @@ categories:
         - name: secp256k1, "legacy"
         - desc: |
             The cryptographic primitive used by bitcoin since its start, and the only one ever since. It is an elliptic curve over a 256-bit prime field, offering about 128-bit classical security but thought to be vulnerable to a sufficiently large quantum computer. Two signature schemes are used: ECDSA and Schnorr signatures (BIP 340, for Taproot since 2021).
+      - item:
+        - name: Decaf448
+        - desc: TODO
+      - item:
+        - name: FIPS 204 ML-DSA-65
+        - desc: FIPS 204 ML-DSA-65 is a module-lattice-based signature scheme, a NIST Category 3 signature scheme. See https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf  https://github.com/bitcoin/bips/pull/2398
   - category:
     - name: Output Types
     - items:
@@ -72,7 +80,7 @@ categories:
         - link: https://git.sprovoost.nl/bitcoin/prs/nevent1qqsvvzvak5ca60dj6kvnzpc8glc9jk2nws5f806h0qdu49lcm3zr4wspcnewx
   - category:
     - name: Soft Forks
-    - desc: Currently there is no known or active concrete soft fork proposal.
+    - desc: Currently there is no known planned or active concrete soft fork proposal.
     - items:
   - category:
     - name: Recovery Methods
@@ -84,3 +92,6 @@ categories:
         - name: CISA (Cross-Input Signature Aggregation)
       - item:
         - name: Universal Opt-in replay protection
+      - item:
+        - name: Public key checker https://github.com/shridlock/is-my-key-public
+
