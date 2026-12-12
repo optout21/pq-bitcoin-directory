@@ -20,7 +20,7 @@ categories:
             A minimal subset of the joint proposal: only P2MR and opt-in SHRINCS signature verification, keeping secp256k1 available. No P-521 and no tripwire.
         - link: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559
   - category:
-    - name: Cryptographic Primitives
+    - name: Most relevant Cryptographic Primitives
     - desc: A cryptographic primitive provides public key cryptography. Today secp256k1 elliptic curve cryptography is used.
     - items:
       - item:
@@ -39,9 +39,15 @@ categories:
         - name: secp256k1, "legacy"
         - desc: |
             The cryptographic primitive used by bitcoin since its start, and the only one ever since. It is an elliptic curve over a 256-bit prime field, offering about 128-bit classical security but thought to be vulnerable to a sufficiently large quantum computer. Two signature schemes are used: ECDSA and Schnorr signatures (BIP 340, for Taproot since 2021).
+  - category:
+    - name: Other Cryptographic Primitives
+    - items:
       - item:
-        - name: Decaf448
-        - desc: TODO
+        - name: decaf448 (on Curve448)
+        - desc: |
+            decaf448 is a prime-order group built on the edwards448 elliptic curve (448-bit prime field), offering about 224-bit classical security. It is suitable for Schnorr signatures. Like P-521, it is not post-quantum secure, but breaking it would require a considerably larger quantum computer than secp256k1.
+            Proposed for bitcoin by Maxim Orlovsky, as a larger curve of non-NSA origin: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459
+        - link: https://www.rfc-editor.org/rfc/rfc9496.html
       - item:
         - name: FIPS 204 ML-DSA-65
         - desc: FIPS 204 ML-DSA-65 is a module-lattice-based signature scheme, a NIST Category 3 signature scheme. See https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf  https://github.com/bitcoin/bips/pull/2398
