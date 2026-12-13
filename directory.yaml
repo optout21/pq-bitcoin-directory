@@ -24,9 +24,7 @@ categories:
       - item:
         - name: "PQSB (Practical Quantum Safe Bitcoin), by Espresso Systems (Delving, Dec 5, 2026)"
         - desc: |
-            A no-soft-fork post-quantum spend construction usable on Bitcoin mainnet today, using standard SegWit v0 P2WSH (or nonstandard legacy) scripts. It combines hash-committed one-time ECDSA signatures with off-chain grinding ("introspection signatures" and a "distance puzzle"), building on earlier QSB and PQB ideas.
-            SegWit P2WSH spends (~1,060-1,115 vB, ~80-bit classical forgery bound) relay through standard nodes and have been mined on mainnet. Locks are strictly one-time (no address reuse or RBF without weakening security), and signing takes seconds on a GPU or Apple Silicon Mac (minutes on slower CPUs).
-            Paper: https://github.com/EspressoSystems/PQSB/blob/main/Paper/introspection-pqsb.pdf
+            A way to make quantum-safe spends on Bitcoin today, without a soft fork, using hash commitments and off-chain grinding in existing Script. The SegWit variant is relayed by standard nodes and has been used on mainnet, at about 80-bit classical security by default. Each address must be spent from only once, and the authors call it a stopgap rather than a long-term solution.
         - link: https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228
         - link: https://github.com/EspressoSystems/PQSB
   - category:
@@ -37,7 +35,7 @@ categories:
         - name: SHRINCS
         - desc: |
             SHRINCS (Shrunken SPHINCS) is a hash-based post-quantum signature scheme.
-            It is optimized for bitcoin, combining stateless and stateful versions. Stateless is simpler, but has largers signatures (5777 bytes).
+            It is optimized for bitcoin, combining stateless and stateful versions. Stateless is simpler, but has larger signatures (5777 bytes).
         - link: https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md
         - bip:
           - number: ???
@@ -105,25 +103,23 @@ categories:
   - category:
     - name: Multisig
     - desc: |
-        Hash-based post-quantum schemes (such as SHRINCS and SLH-DSA) lack elliptic-curve key/signature aggregation (MuSig2, FROST) and BIP 32 unhardened public derivation (xpubs). Script-level k-of-n multisig therefore involves trade-offs in witness size and non-interactive fresh address generation.
+        Hash-based schemes (such as SHRINCS and SLH-DSA) have no key or signature aggregation (MuSig2, FROST) and no xpub-style public derivation (BIP-32). Multisig with them therefore means larger witnesses and harder generation of fresh addresses.
     - items:
       - item:
         - name: Script-based k-of-n SHRINCS multisig
         - desc: |
-            In a P2MR / Tapscript-style leaf, multiple 48-byte SHRINCS public keys can be combined with standard threshold opcodes (OP_CHECKSIG / OP_CHECKSIGADD). Each cosigner retains both a compact stateful path (starting at 548 bytes) and a stateless recovery fallback (5,777 bytes) under a single public key; witness size scales linearly with k.
-            Because SHRINCS has no xpub derivation, non-interactive fresh addresses require either pre-generating and exchanging batches of public keys at setup, or reusing fixed SHRINCS public keys across salted/tweaked outputs (which links spends on-chain once revealed).
+            Several SHRINCS public keys are combined in a script with the usual threshold opcodes, so the witness size grows with the number of signatures. As there are no xpubs, cosigners have to exchange batches of public keys in advance, or reuse keys.
         - link: https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md
       - item:
         - name: "Hybrid 'k-of-n ECC + 1-of-n PQ' HD multisig, by SomberNight (Delving, Dec 2026)"
         - desc: |
-            Combines a k-of-n classical ECC quorum (preserving BIP 32 xpub derivation and physical/geographical multisig protection) with a single shared post-quantum root seed (e.g. SHRINCS) stored in the descriptor, requiring both k ECC signatures and 1 PQ signature to spend. Any cosigner can derive fresh addresses non-interactively; if ECC breaks, security degrades to 1-of-n among cosigners rather than external theft.
-            Incompatible with strict separate ECC-only vs. PQC-only leaf versions unless mixed ECC and PQC checks are allowed in a single leaf. Follow-up on the joint upgrade draft: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/81
+            Spending requires k ECC signatures plus one PQ signature (e.g. SHRINCS), from a PQ seed shared by all cosigners. This keeps xpub-based address generation; if ECC breaks, any single cosigner could spend, but outsiders could not. It needs ECC and PQ checks to be allowed in the same script leaf.
         - link: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/15
+        - link: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/81
       - item:
         - name: "PQSB hybrid multisig ('1 PQSB + k-of-n classical', no soft fork)"
         - desc: |
-            Under current consensus rules, P2WSH's 201-opcode limit (which counts all script branches) prevents fitting two PQSB locks in one script, and Tapscript cannot run PQSB because it depends on variable ECDSA DER signature sizes.
-            Replacing PQSB's trailing OP_CHECKSIG with OP_CHECKMULTISIG (dropping a few pool commitments to stay within 201 opcodes, at a modest grinding increase) allows a custom '1 PQSB + k-of-n classical' quorum today, with fresh addresses via either a shared PQSB seed or pre-generated public commitment pools. PQSB locks remain strictly one-time, and no wallet implements this yet.
+            Combines one PQSB lock with a classical k-of-n multisig in the same P2WSH script, as two PQSB locks do not fit within the opcode limit. Addresses remain single-use, and no wallet implements this yet.
         - link: https://github.com/EspressoSystems/PQSB
   - category:
     - name: Prototype implementations
@@ -135,7 +131,7 @@ categories:
       - item:
         - name: PQSB reference implementation and mainnet explorer (Espresso Systems)
         - desc: |
-            Open-source (MIT) Python/C/CUDA/Metal reference implementation for PQSB-segwit (p2wsh-pins and p2wsh-tags) and PQSB-legacy, plus a live mainnet explorer tracking confirmed PQSB transactions.
+            Open-source implementation of the SegWit and legacy variants of PQSB, with CPU and GPU signing. There is also an explorer that tracks PQSB transactions on mainnet.
         - link: https://github.com/EspressoSystems/PQSB
         - link: https://quantum.espressosys.com/
   - category:
