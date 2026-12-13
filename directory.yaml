@@ -129,6 +129,35 @@ categories:
             Combines one PQSB lock with a classical k-of-n multisig in the same P2WSH script, as two PQSB locks do not fit within the opcode limit. Addresses remain single-use, and no wallet implements this yet.
         - link: https://github.com/EspressoSystems/PQSB
   - category:
+    - name: Lightning Network
+    - desc: |
+        Lightning channels and off-chain layers (transport, gossip, onions, invoices) rely on elliptic curve cryptography. On-chain channel scripts need a Bitcoin soft fork (such as P2MR and SHRINCS), while off-chain layers can upgrade via BOLT changes using PQ KEMs and signatures.
+    - items:
+      - item:
+        - name: "Post-Quantum Lightning: Layer by Layer, by roasbeef (Delving, May 5, 2026)"
+        - desc: |
+            Maps how quantum computers affect each Lightning layer (BOLTs 2-5, 7, 8, 11, and 12) and estimates message and bandwidth overheads using hybrid ML-KEM, ML-DSA, and SLH-DSA. Recommends replacing RIPEMD-160 payment hashes in HTLC scripts with SHA-256.
+        - link: https://delvingbitcoin.org/t/post-quantum-lightning-layer-by-layer/2479
+      - item:
+        - name: "py-pqln (SHRINCS over P2MR Lightning channels), by Evan Kaloudis / ZeusLN (Dec 9, 2026)"
+        - desc: |
+            Prototype Poon-Dryja Lightning channels using SHRINCS over P2MR on SHRINCSnet, covering funding, commitments, HTLCs, sweeps, and hash-preimage revocations without secp256k1. Supports Dual-Leaf P2MR, Hashcover, secp256k1/MuSig2 hybrids, and zero-fee TRUC v3 commitments with P2A anchors, with measured commitments from 495-520 vB.
+        - link: https://github.com/ZeusLN/py-pqln
+        - link: https://x.com/evankaloudis/status/2130758180644995456
+      - item:
+        - name: "Hybrid Post-Quantum Lightning Channels, by roasbeef (Delving, Dec 11, 2026)"
+        - desc: |
+            Channel design built on P2MR, SHRINCS, P-521/secp256k1 MuSig2 hybrids, zero-fee v3 TRUC commitments, and a turn-based update protocol to keep stateful SHRINCS counters synchronized. Each output provides an ECC happy path (subject to a tripwire) alongside a stateful hybrid leaf, with stateless SHRINCS reserved for data-loss recovery.
+        - link: https://delvingbitcoin.org/t/hybrid-post-quantum-lightning-channels/3575
+        - link: https://github.com/Roasbeef/pq-lightning-channels
+      - item:
+        - name: "PQLN (Post-Quantum Lightning Network off-chain surfaces), by Ahmet Kurt et al. (Delving, Sep 16, 2026)"
+        - desc: |
+            Hybrid post-quantum extension of Lightning's off-chain protocols (BOLTs 4, 7, 8, 11, and 12) using ML-KEM and ML-DSA, implemented in a fork of rust-lightning. Leaves on-chain funding, commitment, and penalty transactions classical so nodes can deploy it without a Bitcoin soft fork.
+        - link: https://delvingbitcoin.org/t/pqln-post-quantum-security-for-the-bitcoin-lightning-networks-off-chain-surfaces/2893
+        - link: https://arxiv.org/abs/2609.13781
+        - link: https://github.com/ahmet-kurt/pq-rust-lightning
+  - category:
     - name: Prototype Implementations
     - items:
       - item:
