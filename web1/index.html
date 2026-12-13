@@ -14,6 +14,7 @@
   main { max-width: 1400px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
   h1 { margin:0 0 .4rem; font-size:1.9rem; }
   .lead { color:var(--muted); margin:0 0 1rem; }
+  .details { color:var(--muted); margin:0 0 1rem; font-size:.85rem; white-space:pre-line; overflow-wrap:anywhere; }
   .toolbar { margin:0 0 1.5rem; display:flex; gap:.4rem; }
   .toolbar button { display:grid; place-items:center; padding:.3rem; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--fg); cursor:pointer; }
   .toolbar button:hover { border-color:var(--accent); }
@@ -83,10 +84,11 @@ const bipLabel = url => {
 };
 
 function render(root) {
-  const desc = child(root, 'desc');
+  const desc = child(root, 'desc'), details = child(root, 'details');
   const cats = child(root, 'categories');
   let html = `<h1>Post-Quantum Bitcoin Directory</h1>`;
   if (desc) html += `<p class="lead">${linkify(desc.value)}</p>`;
+  if (details) html += `<p class="details">${linkify(details.value)}</p>`;
   html += `<div class="toolbar"><button type="button" data-open="1" title="Expand all" aria-label="Expand all"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg></button><button type="button" data-open="" title="Collapse all" aria-label="Collapse all"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11l5-5 5 5M7 18l5-5 5 5"/></svg></button></div>`;
   for (const cat of cats ? children(cats, 'category') : []) {
     const name = child(cat, 'name'), cdesc = child(cat, 'desc'), items = child(cat, 'items');

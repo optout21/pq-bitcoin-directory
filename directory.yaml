@@ -1,9 +1,10 @@
 desc: |
-  Collection of various Work-in-progress for Post-Quantum Post-EllipticCurve Post-AI bitcoin.
+  Collection of various Work-in-progress for Post-Quantum Post-EllipticCurve Post-AI bitcoin. Spec proposals and protoype implementations.
+details: |
   The selection is incomplete, and subjective by the author, but aims to be neutral. This is not a place for discussions or expressing opinions.
   Additions, contributions are welcome to https://github.com/optout21/pq-bitcoin-directory/ .
   Available at: https://pqbitcoin.fans/ and  https://optout21.github.io/pq-bitcoin-fans/
-  Author: @optout21.
+  Author: optout21.
 categories:
   - category:
     - name: Overall Proposals
