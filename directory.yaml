@@ -1,9 +1,9 @@
 desc: |
-  Collection of various Work-in-progress for Post-Quantum Post-EllipticCurve Post-AI bitcoin. Spec proposals and protoype implementations.
+  Collection of various Work-in-progress for Post-Quantum Post-EllipticCurve Post-AI bitcoin. Spec proposals and prototype implementations.
 details: |
   The selection is incomplete, and subjective by the author, but aims to be neutral. This is not a place for discussions or expressing opinions.
   Additions, contributions are welcome to https://github.com/optout21/pq-bitcoin-directory/ .
-  Available at: https://pqbitcoin.fans/ and  https://optout21.github.io/pq-bitcoin-fans/
+  Available at: https://pqbitcoin.fans/ and https://optout21.github.io/pq-bitcoin-fans/
   Copyright: Public domain under CC0 1.0.
   Author: optout21.
 categories:
@@ -29,7 +29,7 @@ categories:
         - name: SHRINCS
         - desc: |
             SHRINCS (Shrunken SPHINCS) is a hash-based post-quantum signature scheme.
-            It is optimized for bitcoin, combining stateless and stateful versions. Stateless is simpler, but has higher signature sizes (5777 bytes).
+            It is optimized for bitcoin, combining stateless and stateful versions. Stateless is simpler, but has largers signatures (5777 bytes).
         - link: https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md
         - bip:
           - number: ???
@@ -40,7 +40,7 @@ categories:
       - item:
         - name: secp256k1, "legacy"
         - desc: |
-            The cryptographic primitive used by bitcoin since its start, and the only one ever since. It is an elliptic curve over a 256-bit prime field, offering about 128-bit classical security but thought to be vulnerable to a sufficiently large quantum computer. Two signature schemes are used: ECDSA and Schnorr signatures (BIP 340, for Taproot since 2021).
+            The cryptographic primitive used by bitcoin since its start, and the only one ever since. It is an elliptic curve over a 256-bit prime field, offering about 128-bit classical security but thought to be vulnerable to a sufficiently large quantum computer. Two signature schemes are used: ECDSA and Schnorr signatures (BIP-340, for Taproot since 2021).
   - category:
     - name: Other Cryptographic Primitives
     - items:
@@ -60,7 +60,7 @@ categories:
         - name: "P2MR (Pay-to-Merkle-Root)"
         - desc: |
             Similar to P2TR, but without the key spend path.
-            Uses SegWit version 2. Mainnet addresses start with "bc1z" (BIP 173 and BIP 350).
+            Uses SegWit version 2. Mainnet addresses start with "bc1z" (BIP-173 and BIP-350).
         - bip:
           - number: 360
           - link: https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki
@@ -68,7 +68,7 @@ categories:
         - name: P2TR (Pay-to-Taproot), "legacy"
         - desc: |
             P2TR commits to a tree of scripts and an additional key spend path (a single Schnorr public key) and an optional script spend path (a Merkle tree of scripts).
-            Uses SegWit version 1. Mainnet addresses start with "bc1p" (BIP 173 and BIP 350).
+            Uses SegWit version 1. Mainnet addresses start with "bc1p" (BIP-173 and BIP-350).
         - bip:
           - number: 341
           - link: https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki
@@ -99,7 +99,7 @@ categories:
     - items:
       - item:
         - name: nadonet (Sjors)
-        - desc: Nadonet is a custom signet for trying out proposed consensus changes, by Sjors. It includes P2TRv2 with SHRINCS signatures, tripwire, BIP-54. Try it in your browser: nadonet.sprovoost.nl has a wallet, and also a faucet that sends nadonet coins for a Lightning zap.
+        - desc: Nadonet is a custom signet for trying out proposed consensus changes, by Sjors. It includes P2TRv2 with SHRINCS signatures, tripwire, BIP-54. Try it in your browser at nadonet.sprovoost.nl, which has a wallet, and also a faucet that sends nadonet coins for a Lightning zap.
         - link: https://git.sprovoost.nl/bitcoin/prs/nevent1qqsvvzvak5ca60dj6kvnzpc8glc9jk2nws5f806h0qdu49lcm3zr4wspcnewx
   - category:
     - name: Soft Forks
@@ -107,14 +107,23 @@ categories:
     - items:
   - category:
     - name: Recovery Methods
+    - desc: In the hypothetical case when legacy bitcoin keys can be easily cracked, and legacy coins are frozen, can they be recovered? Recovery methods deal with this issue. One way is to rely on the BIP-39 seedphrase (if one exists), and use that as proof of ownership.
     - items:
   - category:
     - name: Other relevant topics
     - items:
       - item:
         - name: CISA (Cross-Input Signature Aggregation)
+        - desc: CISA can help in reducing data used by signatures (in case of multiple inputs). This is especially relevant with the large PQ signature sizes.
       - item:
         - name: Universal Opt-in replay protection
+        - desc: PQ changes will require soft forks. A universal replay protection would be useful for any soft fork.
+  - category:
+    - name: Various Links
+    - items:
       - item:
-        - name: Public key checker https://github.com/shridlock/is-my-key-public
-
+        - name: A PQ-vulnerable public key checker
+        - link: https://github.com/shridlock/is-my-key-public
+      - item:
+        - name: AI security review of SHRINCS
+        - link: https://shrincs.review/
