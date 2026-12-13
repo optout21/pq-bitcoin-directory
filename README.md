@@ -24,6 +24,31 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000/web1/> in a browser.
 
+## Contributing
+
+Additions and corrections are welcome, as pull requests that edit [directory.yaml](directory.yaml).
+
+- Keep it neutral: describe what a proposal does, without arguing for or against it.
+- Keep it short: at most 2–3 sentences per description.
+- Link a source for every item, and make sure that it supports what the description says.
+- For proposals, put the author and date in the name, e.g. `(Delving, Dec 11, 2026)`.
+
+An item looks like this. Only `name` is required; `link` and `bip` can be repeated:
+
+```yaml
+      - item:
+        - name: Example proposal, by A. Author (Delving, Dec 11, 2026)
+        - desc: |
+            What it is, in 2-3 sentences.
+        - link: https://example.com/post
+        - bip:
+          - number: 360
+          - link: https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki
+```
+
+Use `number: ???` for a BIP draft that has no number yet. The file must be valid YAML.
+If you use an AI agent, point it to [AGENTS.md](AGENTS.md), and check its output yourself.
+
 ## License
 
 [CC0 1.0 Universal](LICENSE)
