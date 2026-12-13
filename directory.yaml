@@ -36,6 +36,7 @@ categories:
         - desc: |
             SHRINCS (Shrunken SPHINCS) is a hash-based post-quantum signature scheme.
             It is optimized for bitcoin, combining stateless and stateful versions. Stateless is simpler, but has larger signatures (5777 bytes).
+        - link: https://csrc.nist.gov/pubs/fips/205/final
         - link: https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md
         - bip:
           - number: ???
