@@ -114,7 +114,10 @@ categories:
     - items:
       - item:
         - name: CISA (Cross-Input Signature Aggregation)
-        - desc: CISA can help in reducing data used by signatures (in case of multiple inputs). This is especially relevant with the large PQ signature sizes.
+        - desc: CISA can help in reducing data used by signatures (in case of multiple inputs). There is an existing BIP draft for CISA, currently only in the context of secp256k1 (Schnorr signatures).
+        - bip:
+          - number: 460
+          - link: https://github.com/bitcoin/bips/blob/master/bip-0460.mediawiki
       - item:
         - name: Universal Opt-in replay protection
         - desc: PQ changes will require soft forks. A universal replay protection would be useful for any soft fork.
