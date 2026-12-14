@@ -124,10 +124,18 @@ categories:
             Combines one PQSB lock with a classical k-of-n multisig in the same P2WSH script, as two PQSB locks do not fit within the opcode limit. Addresses remain single-use, and no wallet implements this yet.
         - link: https://github.com/EspressoSystems/PQSB
   - category:
-    - name: Prototype implementations
+    - name: Prototype Implementations
     - items:
       - item:
-        - name: nadonet (Sjors)
+        - name: Shrincs reference implementation
+        - desc: The Python reference code (impl/shrincs.py) published with the draft SHRINCS BIP by conduition, Heilman, Kudinov, Kurbatov, Nick and remix7531. Includes test vectors.
+        - link: https://github.com/SHRINCS/shrincs-bip/blob/ab78e53e09736576adc53a76a0e6aa0efbc8b6b7/impl/shrincs.py
+      - item:
+        - name: "Shrincs prototype implementation 'hashsig' (Go and C++)"
+        - desc: Go and C++20 libraries for SHRINCS that follow BIP draft (v0.2.0) and match the reference implementation's test vectors. They also add state management for stateful signing (store-then-sign, durable state files with locking) and fault countermeasures, and the README marks them as unaudited and not for production.
+        - link: https://github.com/andrepatta/hashsig
+      - item:
+        - name: "Full node 'nadonet' (Sjors)"
         - desc: Nadonet is a custom signet for trying out proposed consensus changes, by Sjors. It includes P2TRv2 with SHRINCS signatures, tripwire, BIP-54. Try it in your browser at nadonet.sprovoost.nl, which has a wallet, and also a faucet that sends nadonet coins for a Lightning zap.
         - link: https://git.sprovoost.nl/bitcoin/prs/nevent1qqsvvzvak5ca60dj6kvnzpc8glc9jk2nws5f806h0qdu49lcm3zr4wspcnewx
       - item:
