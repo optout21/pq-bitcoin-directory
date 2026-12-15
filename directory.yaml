@@ -215,6 +215,12 @@ categories:
     - name: Recovery Methods
     - desc: In the hypothetical case when legacy bitcoin keys can be easily cracked, and legacy coins are frozen, can they be recovered? Recovery methods deal with this issue. One way is to rely on the BIP-39 seedphrase (if one exists), and use that as proof of ownership.
     - items:
+      - item:
+        - name: "Evidence-graded settlement (ES8), by Jonathan Bulkeley (Delving, Dec 12, 2026)"
+        - desc: |
+            A rule for quantum-vulnerable outputs that does not freeze them. After a trigger, an elliptic-curve spend settles according to the evidence it carries: a rescue anchored before the trigger is final at once, while a spend backed by a commitment anchored after it, or carrying no evidence, goes to an escrow that settles after a challenge window unless stronger or earlier evidence for the same coin challenges it. Draft specification with an executable prototype, an independent second implementation in Go (of revision 8.4) and test vectors; not a BIP.
+        - link: https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615
+        - link: https://github.com/jonathanbulkeley/pq-settlement
   - category:
     - name: Other relevant topics
     - items:
