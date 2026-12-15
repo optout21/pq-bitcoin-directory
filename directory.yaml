@@ -28,6 +28,14 @@ categories:
             A way to make quantum-safe spends on Bitcoin today, without a soft fork, using hash commitments and off-chain grinding in existing Script. The SegWit variant is relayed by standard nodes and has been used on mainnet, at about 80-bit classical security by default. Each address must be spent from only once, and the authors call it a stopgap rather than a long-term solution.
         - link: https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228
         - link: https://github.com/EspressoSystems/PQSB
+      - item:
+        - name: "'Golditree', P2ST + Decaf448 + BIP-54, by Maxim Orlovsky et al. (Delving, Dec 14, 2026)"
+        - desc: |
+            A two-stage soft fork proposal: first a new SegWit v2 output type (P2ST, similar to P2MR), Schnorr signatures over the larger Decaf448 curve, and BIP-54, activated together with BIP-8 at 95%. Hash-based PQ signatures (SLINKS, SPRINGS) would follow in a second stage, about 6 months later, not yet specified. It is opt-in, without freezes or tripwire; note that Decaf448 is not post-quantum secure.
+        - link: https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663
+        - link: https://gnusha.org/pi/bitcoindev/42973529-dda2-4f6f-bb10-a7e1006369dbn@googlegroups.com/
+        - link: https://golditree.org/
+        - link: https://github.com/BP-WG/bips/pull/1
   - category:
     - name: Most relevant Cryptographic Primitives
     - desc: A cryptographic primitive provides public key cryptography. Today secp256k1 elliptic curve cryptography is used.
@@ -62,7 +70,9 @@ categories:
         - desc: |
             decaf448 is a prime-order group built on the edwards448 elliptic curve (448-bit prime field), offering about 224-bit classical security. It is suitable for Schnorr signatures. Like P-521, it is not post-quantum secure, but breaking it would require a considerably larger quantum computer than secp256k1.
             Proposed for bitcoin by Maxim Orlovsky, as a larger curve of non-NSA origin: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459
+            The Golditree proposal (see Overall Proposals) specifies Schnorr signatures over decaf448, with new OP_CHECK448SIG opcodes.
         - link: https://www.rfc-editor.org/rfc/rfc9496.html
+        - link: https://github.com/BP-WG/bips/blob/70632ea8f9050396e3f058d5c12528e4a9be995c/bip-schnorr448sf.md
       - item:
         - name: FIPS 204 ML-DSA-65
         - desc: FIPS 204 ML-DSA-65 is a module-lattice-based signature scheme, a NIST Category 3 signature scheme. See https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf  https://github.com/bitcoin/bips/pull/2398
@@ -74,6 +84,7 @@ categories:
         - desc: |
             Similar to P2TR, but without the key spend path.
             Uses SegWit version 2. Mainnet addresses start with "bc1z" (BIP-173 and BIP-350).
+            Some proposals use a very similar idea under a different name, such as P2ST (Pay-to-Script-Tree) in Golditree, which also drops the annex and the leaf version of Taproot.
         - bip:
           - number: 360
           - link: https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki
@@ -95,7 +106,7 @@ categories:
         - name: "Witness v2"
   - category:
     - name: Address Types
-    - desc: P2MR does not need a new address type (see there). No other new address type proposal is included here.
+    - desc: P2MR doesn't need a new address type, the existing bech32m covers it. No other new address type proposal is included here.
     - items:
   - category:
     - name: Key generation, HD wallet
