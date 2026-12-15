@@ -186,6 +186,12 @@ categories:
         - link: https://github.com/BlockstreamResearch/shrincs-cpp
         - link: https://blog.blockstream.com/blockstream-research-demonstrates-quantum-resistant-transaction-signing-on-liquid-using-simplicity-smart-contracts/
       - item:
+        - name: "P-521 library 'libsecp521r1' (C), by Erik Aronesty (Dec 2026)"
+        - desc: |
+            Standalone C library for P-521 with an API modeled on libsecp256k1 (x-only keys, key tweaks, deterministic ECDSA), meant to make it easy to try P-521 in Bitcoin Core and wallet prototypes without OpenSSL. It is new and under development, and has no license yet.
+        - link: https://github.com/earonesty/libsecp521r1
+        - link: https://groups.google.com/g/bitcoindev/c/CNcKoOQFIGs/m/EEACJiwLCQAJ
+      - item:
         - name: "Full node 'nadonet' (Sjors)"
         - desc: Nadonet is a custom signet for trying out proposed consensus changes, by Sjors. It includes P2TRv2 with SHRINCS signatures, tripwire, BIP-54. Try it in your browser at nadonet.sprovoost.nl, which has a wallet, and also a faucet that sends nadonet coins for a Lightning zap.
         - link: https://git.sprovoost.nl/bitcoin/prs/nevent1qqsvvzvak5ca60dj6kvnzpc8glc9jk2nws5f806h0qdu49lcm3zr4wspcnewx
