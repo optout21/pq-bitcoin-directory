@@ -208,6 +208,14 @@ categories:
           - number: 460
           - link: https://github.com/bitcoin/bips/blob/master/bip-0460.mediawiki
       - item:
+        - name: BIP-54 Consensus Cleanup
+        - desc: |
+            A long-standing and much discussed soft fork proposal that fixes several old weaknesses (timewarp attack, slow-to-validate blocks, 64-byte transactions, duplicate transactions). As it also needs a soft fork, its deployment can interfere with potential PQ soft forks; some PQ prototypes (such as nadonet) include it. A Bitcoin Core implementation is currently pending (enabled only on regtest, without mainnet activation).
+        - bip:
+          - number: 54
+          - link: https://github.com/bitcoin/bips/blob/master/bip-0054.md
+        - link: https://github.com/bitcoin/bitcoin/pull/35793
+      - item:
         - name: Universal Opt-in replay protection
         - desc: PQ changes will require soft forks. A universal replay protection would be useful for any soft fork.
   - category:
