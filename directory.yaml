@@ -150,6 +150,12 @@ categories:
         - desc: Nadonet is a custom signet for trying out proposed consensus changes, by Sjors. It includes P2TRv2 with SHRINCS signatures, tripwire, BIP-54. Try it in your browser at nadonet.sprovoost.nl, which has a wallet, and also a faucet that sends nadonet coins for a Lightning zap.
         - link: https://git.sprovoost.nl/bitcoin/prs/nevent1qqsvvzvak5ca60dj6kvnzpc8glc9jk2nws5f806h0qdu49lcm3zr4wspcnewx
       - item:
+        - name: SHRINCSnet
+        - desc: |
+            Custom Bitcoin Core v32.1 signet running both the joint P2MR/SHRINCS/P-521/tripwire proposal and Hashcover (OP_CHECKSHRINCS* in tapscript) side by side. Includes a mempool explorer, faucet, browser wallet, and BDK/miniscript branches.
+        - link: https://shrincsnet.com/
+        - link: https://github.com/shrincsnet/bitcoin-dev
+      - item:
         - name: PQSB reference implementation and mainnet explorer (Espresso Systems)
         - desc: |
             Open-source implementation of the SegWit and legacy variants of PQSB, with CPU and GPU signing. There is also an explorer that tracks PQSB transactions on mainnet.
