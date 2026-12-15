@@ -33,7 +33,7 @@ categories:
         - desc: |
             A two-stage soft fork proposal: first a new SegWit v2 output type (P2ST, similar to P2MR), Schnorr signatures over the larger Decaf448 curve, and BIP-54, activated together with BIP-8 at 95%. Hash-based PQ signatures (SLINKS, SPRINGS) would follow in a second stage, about 6 months later, not yet specified. It is opt-in, without freezes or tripwire; note that Decaf448 is not post-quantum secure.
         - link: https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663
-        - link: https://gnusha.org/pi/bitcoindev/42973529-dda2-4f6f-bb10-a7e1006369dbn@googlegroups.com/
+        - link: https://groups.google.com/g/bitcoindev/c/eFSmJfBDeY0/m/rEXqINMmCQAJ
         - link: https://golditree.org/
         - link: https://github.com/BP-WG/bips/pull/1
   - category:
