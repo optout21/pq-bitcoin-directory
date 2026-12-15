@@ -54,6 +54,10 @@ categories:
     - name: Other Cryptographic Primitives
     - items:
       - item:
+        - name: P-384
+        - desc: P-384 (secp384r1) is a NIST-standardized elliptic curve over a 384-bit prime field offering about 192-bit classical security. Like P-521, it is not post-quantum secure, but breaking it would require a larger quantum computer than secp256k1 (though a smaller one than P-521).
+        - link: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf
+      - item:
         - name: decaf448 (on Curve448)
         - desc: |
             decaf448 is a prime-order group built on the edwards448 elliptic curve (448-bit prime field), offering about 224-bit classical security. It is suitable for Schnorr signatures. Like P-521, it is not post-quantum secure, but breaking it would require a considerably larger quantum computer than secp256k1.
