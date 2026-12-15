@@ -244,3 +244,6 @@ categories:
       - item:
         - name: AI security review of SHRINCS
         - link: https://shrincs.review/
+      - item:
+        - name: A walk-through exercise for a new signature scheme introduction (by optout21, Dec'26)
+        - link: https://github.com/optout21/bitcoin/blob/newsig-ex-l4/doc/design/New_signature_scheme_exercise.md
