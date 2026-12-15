@@ -40,7 +40,7 @@ categories:
         - link: https://csrc.nist.gov/pubs/fips/205/final
         - link: https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md
         - bip:
-          - number: ???
+          - number: 363
           - link: https://github.com/bitcoin/bips/pull/2407
       - item:
         - name: P-521
