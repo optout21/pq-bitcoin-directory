@@ -140,6 +140,12 @@ categories:
         - desc: Go and C++20 libraries for SHRINCS that follow BIP draft (v0.2.0) and match the reference implementation's test vectors. They also add state management for stateful signing (store-then-sign, durable state files with locking) and fault countermeasures, and the README marks them as unaudited and not for production.
         - link: https://github.com/andrepatta/hashsig
       - item:
+        - name: "Shrincs implementation 'shrincs-cpp' (C++), by Blockstream Research"
+        - desc: |
+            Prototype C++ library for SHRINCS (key generation, signing, etc.). Used to sign SHRINCS transactions on Liquid mainnet (Feb 2026), verified by a Simplicity contract (without a consensus change). It follows Blockstream's own specification, that differs from current BIP-363 (different parameter sets and stateless part).
+        - link: https://github.com/BlockstreamResearch/shrincs-cpp
+        - link: https://blog.blockstream.com/blockstream-research-demonstrates-quantum-resistant-transaction-signing-on-liquid-using-simplicity-smart-contracts/
+      - item:
         - name: "Full node 'nadonet' (Sjors)"
         - desc: Nadonet is a custom signet for trying out proposed consensus changes, by Sjors. It includes P2TRv2 with SHRINCS signatures, tripwire, BIP-54. Try it in your browser at nadonet.sprovoost.nl, which has a wallet, and also a faucet that sends nadonet coins for a Lightning zap.
         - link: https://git.sprovoost.nl/bitcoin/prs/nevent1qqsvvzvak5ca60dj6kvnzpc8glc9jk2nws5f806h0qdu49lcm3zr4wspcnewx
