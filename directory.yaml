@@ -45,6 +45,7 @@ categories:
       - item:
         - name: P-521
         - desc: P-521 (secp521r1) is a NIST-standardized elliptic curve over a 521-bit prime field offering about 256-bit classical security; it is not post-quantum secure, but breaking it would require a considerably larger quantum computer than secp256k1.
+        - link: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf
       - item:
         - name: secp256k1, "legacy"
         - desc: |
