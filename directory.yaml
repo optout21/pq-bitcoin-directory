@@ -13,9 +13,15 @@ categories:
     - desc: There have been many different proposals over the years. This list is in no way complete.
     - items:
       - item:
+        - name: "'Waystone', SHRINCS + P-521 + secp256k1, by joint group (published by sipa, Delving, Dec 17, 2026)"
+        - desc: |
+            A revision of the joint proposal (Dec 7) that drops the tripwire and expected disabling of P-521, so a SHRINCS backup leaf is no longer required. It adds a P2MR output type with one leaf type that works like tapscript, where a prefix byte on each public key selects P-521 Schnorr, SHRINCS, or a P-521 + SHRINCS hybrid, each optionally combined with secp256k1. Standalone secp256k1 is not offered.
+        - link: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789
+      - item:
         - name: "'SHRINCS + P-521 + secp256k1 + tripwire', by joint group (published by Darosior, Delving, Dec 7, 2026)"
         - desc: |
-            It includes a P2MR-based construct with a combination of SHRINCS, P-521 and secp256k1 options, with mandatory PQ leaf, and potential EC tripwire.
+            Replaced by 'Waystone' above (Dec 17).
+            This includes a P2MR-based construct with a combination of SHRINCS, P-521 and secp256k1 options, with mandatory PQ leaf, and potential EC tripwire.
         - link: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338
       - item:
         - name: "'Hashcover', minimal SHRINCS + secp256k1, by James O'Beirne et al. (Delving, Dec 11, 2026)"
