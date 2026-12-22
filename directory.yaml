@@ -239,6 +239,15 @@ categories:
           - number: 460
           - link: https://github.com/bitcoin/bips/blob/master/bip-0460.mediawiki
       - item:
+        - name: "Scoped Authorization Delegation for P2MR, by Jeremy Rubin (draft BIP, Dec 8, 2026)"
+        - desc: |
+            A soft fork proposal that adds a P2MR leaf version that lets one signature authorize several inputs of the same transaction. A delegate input spends when an earlier input proves a valid spend through a specified subtree, needing as little as 36-37 witness bytes, instead of repeating a large post-quantum signature or using a separate one-time key per input. Part of the RegScript draft BIP suite; requires BIP-360.
+        - link: https://jeremyrubin.github.io/regscript/guide/text/scoped-authorization-delegation.html
+        - link: https://github.com/JeremyRubin/regscript
+        - bip:
+          - number: ???
+          - link: https://github.com/JeremyRubin/regscript/blob/main/scoped-authorization-delegation.md
+      - item:
         - name: BIP-54 Consensus Cleanup
         - desc: |
             A long-standing and much discussed soft fork proposal that fixes several old weaknesses (timewarp attack, slow-to-validate blocks, 64-byte transactions, duplicate transactions). As it also needs a soft fork, its deployment can interfere with potential PQ soft forks; some PQ prototypes (such as nadonet) include it. A Bitcoin Core implementation is currently pending (enabled only on regtest, without mainnet activation).
