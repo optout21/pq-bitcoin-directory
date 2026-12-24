@@ -270,3 +270,9 @@ categories:
       - item:
         - name: A walk-through exercise for a new signature scheme introduction (by optout21, Dec'26)
         - link: https://github.com/optout21/bitcoin/blob/newsig-ex-l4/doc/design/New_signature_scheme_exercise.md
+      - item:
+        - name: Post-Quantum Blockchains, Bitcoin page (by Balance0014)
+        - desc: |
+            A dated list of Bitcoin's post-quantum proposals and research since February 2026, with a source for each entry. Part of a tracker that keeps the same record for other blockchains. Open data (CC BY 4.0).
+        - link: https://balance0014.github.io/post-quantum-blockchains/chains/bitcoin/
+        - link: https://github.com/Balance0014/post-quantum-blockchains
