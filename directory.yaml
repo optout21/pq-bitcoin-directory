@@ -36,7 +36,15 @@ categories:
         - name: "'Hashcover', minimal SHRINCS + secp256k1, by James O'Beirne et al. (Delving, Dec 11, 2026)"
         - desc: |
             A minimal subset of the joint proposal: only P2MR and opt-in SHRINCS signature verification, keeping secp256k1 available. No P-521 and no tripwire.
+            See also 'Hashstone' (Dec 19), which adds P-521.
         - link: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559
+      - item:
+        - name: "'Hashstone', Hashcover + P-521, by James O'Beirne et al. (Delving, Dec 19, 2026)"
+        - desc: |
+            Hashcover with P-521 added, after community demand for more ECC options: P2MR with SHRINCS and P-521 Schnorr verification, keeping standalone secp256k1 usable, without a tripwire. It is presented as an alternative to Waystone.
+        - link: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835
+        - link: https://hashstone.org/
+        - link: https://github.com/bitcoin-hashstone/bips/pull/4
       - item:
         - name: "PQSB (Practical Quantum Safe Bitcoin), by Espresso Systems (Delving, Dec 5, 2026)"
         - desc: |
