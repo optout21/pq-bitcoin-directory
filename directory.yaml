@@ -13,8 +13,17 @@ categories:
     - desc: There have been many different proposals over the years. This list is in no way complete.
     - items:
       - item:
+        - name: "'Waystone' update, adds standalone secp256k1, by joint group (published by MattCorallo, Delving, Dec 30, 2026)"
+        - desc: |
+            Updates 'Waystone' (Dec 17) with standalone secp256k1 as an option, and publishes draft BIPs for Waystone, Wayscript and Schnorr signatures over P-521. In the Wayscript leaf the key type byte is a bitmask with one bit per scheme (secp256k1, P-521, SHRINCS), so any combination of the three is possible, alone or as a hybrid that needs a signature from each. The Waystone draft recommends, but does not require, that every spending path needs a P-521 or SHRINCS signature.
+        - link: https://delvingbitcoin.org/t/waystone-updates/4108
+        - link: https://github.com/BitcoinWaystone/bips/pull/1
+        - link: https://github.com/BitcoinWaystone/bips/pull/2
+        - link: https://github.com/BitcoinWaystone/bips/pull/3
+      - item:
         - name: "'Waystone', SHRINCS + P-521 + secp256k1, by joint group (published by sipa, Delving, Dec 17, 2026)"
         - desc: |
+            Updated on Dec 30 (see above), standalone secp256k1 is now an option.
             A revision of the joint proposal (Dec 7) that drops the tripwire and expected disabling of P-521, so a SHRINCS backup leaf is no longer required. It adds a P2MR output type with one leaf type that works like tapscript, where a prefix byte on each public key selects P-521 Schnorr, SHRINCS, or a P-521 + SHRINCS hybrid, each optionally combined with secp256k1. Standalone secp256k1 is not offered.
         - link: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789
       - item:
